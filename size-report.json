@@ -140,9 +140,9 @@
     "brotli": 11131
   },
   "ui/table-columns.js": {
-    "raw": 40710,
-    "gzip": 16392,
-    "brotli": 14413
+    "raw": 41389,
+    "gzip": 16682,
+    "brotli": 14659
   },
   "document-io.js": {
     "raw": 22431,
@@ -485,9 +485,9 @@
     "brotli": 3554
   },
   "table-columns-ui-standalone.js": {
-    "raw": 13389,
-    "gzip": 5445,
-    "brotli": 4741
+    "raw": 14068,
+    "gzip": 5713,
+    "brotli": 4965
   },
   "document-io-standalone.js": {
     "raw": 41819,
@@ -590,9 +590,9 @@
     "brotli": 3877
   },
   "table-columns-with-ui.js": {
-    "raw": 18144,
-    "gzip": 6966,
-    "brotli": 6084
+    "raw": 18823,
+    "gzip": 7205,
+    "brotli": 6280
   },
   "document-io-with-ui.js": {
     "raw": 51855,

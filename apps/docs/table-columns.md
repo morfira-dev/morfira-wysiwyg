@@ -49,6 +49,11 @@ and a column interval summary. `createTableColumnForm` returns `element`,
 The form preserves its captured selection through field focus and refuses newer
 editor intent, document replacement, read-only, composition or host loss.
 
+In the width field, ArrowUp/ArrowDown adjust a valid 20–1000px draft by 10px;
+hold Shift for 50px steps. Values stop at the limits. Empty or invalid drafts
+are left unchanged. These keys edit only the draft: activate Apply or press
+unmodified Enter to change the table and create an undoable action.
+
 ## Width and selection rules
 
 `setWidth` accepts a canonical integer CSS value from `'20px'` through `'1000px'`,

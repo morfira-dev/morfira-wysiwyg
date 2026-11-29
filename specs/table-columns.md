@@ -48,3 +48,18 @@ width/reset/history/no-op, invalid inputs/aggregate overflow, focus replacement,
 read-only/composition/lifecycle and HTML/JSON persistence. UI/docs tests focus
 public controls/localization. Measure selected JS closure gzip/raw/Brotli and CSS
 independently, preserve existing budgets; no full suites or Git actions implicit.
+
+## Draft-only keyboard stepping — 2026-11-29
+
+For a canonical in-range 20–1000px field draft, ArrowUp/ArrowDown adjust by 10px;
+Shift adjusts by 50px. Clamp to the existing limits. Empty/mixed/noncanonical or
+out-of-range drafts retain native behavior and are not rewritten. Do not derive a
+width from layout or invent an automatic starting width. Only the draft changes:
+Apply or unmodified Enter remains the explicit mutation/history action. A clamped
+unchanged value must not introduce a dirty draft. Provide a localized native title
+hint and RU/EN usage beside the example. Preserve input focus and selection target.
+Ignore handled/defaultPrevented events, Ctrl/Meta/Alt, IME/229, active local/editor
+composition, read-only, invalid targets, lost host and disposed UI; do not consume
+those keys. No new dependency/CSS/public API/preset or core change. Cover stepping,
+limits, invalid drafts, guards and unchanged document/history before Apply in one
+representative focused case per desktop engine, reusing existing fixtures.

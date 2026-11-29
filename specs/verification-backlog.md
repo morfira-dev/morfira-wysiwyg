@@ -1,5 +1,32 @@
 # Verification record
 
+## Column width draft keyboard stepping — 2026-11-29
+
+Small optional UI addendum under table-columns.md, delegated implementation/tests/
+RU/EN documentation with reciprocal review. ArrowUp/Down changes canonical in-range
+pixel drafts by 10px (Shift 50px), clamped to 20–1000px. No document command runs
+until Apply/unmodified Enter. Empty/invalid drafts retain native handling; unchanged
+clamps do not introduce dirty state. Modifier/handled/IME/229/local/editorcomposition,
+read-only, current-target/host and disposal guards remain. A localized native title
+and visible bilingual demo/guide hint explain the controls. No API/dependency/CSS,
+core or preset change.
+
+Actual scoped validation: package build/declarations and all size guards passed;
+root tsc --noEmit passed; docs:build:site passed. Existing input/locale/IME scenario
+passed 3/3 desktop engines; new keyboard scenario passed 3/3 after correcting the
+fixture's read-only recovery to explicitly reselect a real cell (revoked targets
+are not automatically reused). Initial 3/6 failure was that fixture timeout, not
+an assertion/timeout relaxation. Current focused staged coverage is six engine
+executions, with draft-only/focus/limits/modifiers/IME/read-only/one-Undo assertions.
+RU/EN table example checks passed 2/2; built-site link audit: 141 pages, zero errors.
+No full editor/docs/adapter/consumer matrices or remote CI observation were run.
+No commit/push/publication; physical-device/AT evidence remains unavailable.
+
+Plugin plus form: 18823 minified / 7205 gzip / 6280 Brotli JS bytes (+239 gzip
+versus prior6966). UI CSS unchanged1082/435/345 bytes; core unchanged116095/35946/
+31581 bytes. Shared chunks counted once, framework runtimes/source maps/declarations
+excluded and CSS separate. Full measurements remain size-report.json.
+
 ## Logical column preferred widths — 2026-11-29
 
 Implemented `table-columns.md` with three delegated owners and reciprocal review.

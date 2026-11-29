@@ -83,6 +83,7 @@ onBeforeUnmount(() => {
     <p role="status">{{ status }}</p>
     <div ref="host" />
     <div ref="formHost" />
+    <p>{{ t('В поле ширины: ↑/↓ — шаг 10px, Shift+↑/↓ — 50px. Изменения применяются кнопкой или Enter.', 'In the width field: ↑/↓ steps by 10px, Shift+↑/↓ by 50px. Apply the draft with the button or Enter.') }}</p>
     <p>{{ t('Это предпочтительная ширина CSS: содержимое и доступное место могут изменить фактическую геометрию таблицы.', 'This is a preferred CSS width: content and available space may change the actual table geometry.') }}</p>
   </section>
 </template>

@@ -116,3 +116,91 @@ test('focus callbacks cannot retarget a draft, API replacement revokes it and de
   await expect(form).toHaveCount(0);
   expect(await page.evaluate(() => window.tableColumnsFixture.editor.getHTML())).toBe('<p>Authoritative replacement</p>');
 });
+
+test('keyboard width stepping edits only valid drafts, respects input guards and applies one undoable change', async ({ page }) => {
+  const form = page.locator('.mw-table-column-form');
+  const field = form.getByLabel('Column width', { exact: true });
+  const before = await page.evaluate(() => window.tableColumnsFixture.editor.getHTML());
+  await field.focus();
+  await field.evaluate((input: HTMLInputElement) => { input.value = '20px'; });
+  await field.press('ArrowDown');
+  await expect(field).toHaveValue('20px');
+  await expect(form.getByRole('button', { name: 'Apply column width', exact: true })).toBeDisabled();
+  await field.fill('120px');
+  await field.press('ArrowUp');
+  await expect(field).toHaveValue('130px');
+  await field.press('Shift+ArrowDown');
+  await expect(field).toHaveValue('80px');
+  await field.fill('25px');
+  await field.press('Shift+ArrowDown');
+  await expect(field).toHaveValue('20px');
+  await field.press('ArrowDown');
+  await expect(field).toHaveValue('20px');
+  await field.fill('990px');
+  await field.press('Shift+ArrowUp');
+  await expect(field).toHaveValue('1000px');
+  await field.press('ArrowUp');
+  await expect(field).toHaveValue('1000px');
+  for (const draft of ['', '19px', '25%', 'mixed']) {
+    await field.fill(draft);
+    const ignored = await field.evaluate((input: HTMLInputElement) => {
+      const event = new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true });
+      input.dispatchEvent(event);
+      return !event.defaultPrevented;
+    });
+    expect(ignored).toBe(true);
+    await expect(field).toHaveValue(draft);
+  }
+  await field.fill('120px');
+  const guards = await field.evaluate((input: HTMLInputElement) => {
+    const outcomes: boolean[] = [];
+    for (const options of [{ metaKey: true }, { ctrlKey: true }, { altKey: true }, { isComposing: true }, { keyCode: 229 }]) {
+      const event = new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true, ...options });
+      input.dispatchEvent(event);
+      outcomes.push(input.value === '120px' && !event.defaultPrevented);
+    }
+    const handled = new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true });
+    handled.preventDefault();
+    input.dispatchEvent(handled);
+    outcomes.push(input.value === '120px');
+    input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+    const composing = new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true });
+    input.dispatchEvent(composing);
+    outcomes.push(input.value === '120px' && !composing.defaultPrevented);
+    input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+    return outcomes;
+  });
+  expect(guards).toEqual(Array(7).fill(true));
+  await expect(field).toBeFocused();
+  expect(await page.evaluate(() => window.tableColumnsFixture.editor.getHTML())).toBe(before);
+  const readonly = await field.evaluate((input: HTMLInputElement) => {
+    window.tableColumnsFixture.editor.setReadOnly(true);
+    const draft = input.value;
+    const event = new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true });
+    input.dispatchEvent(event);
+    return input.matches(':disabled') && input.value === draft && !event.defaultPrevented;
+  });
+  expect(readonly).toBe(true);
+  await page.evaluate(() => {
+    const { editor } = window.tableColumnsFixture;
+    editor.setReadOnly(false);
+    editor.focus();
+    const range = document.createRange();
+    range.selectNodeContents(editor.surface.querySelector('td p')!);
+    range.collapse(true);
+    const native = document.getSelection()!;
+    native.removeAllRanges();
+    native.addRange(range);
+    window.tableColumnUI.refresh();
+  });
+  await field.fill('120px');
+  await field.press('ArrowUp');
+  await expect(field).toHaveValue('130px');
+  await expect(field).toBeFocused();
+  expect(await page.evaluate(() => window.tableColumnsFixture.editor.getHTML())).toBe(before);
+  await form.getByRole('button', { name: 'Apply column width', exact: true }).click();
+  expect(await page.evaluate(() => window.tableColumnsFixture.editor.surface.querySelector('td')!.style.width)).toBe('130px');
+  expect(await page.evaluate(() => document.activeElement === window.tableColumnsFixture.editor.surface)).toBe(true);
+  await page.evaluate(() => window.tableColumnsFixture.editor.undo());
+  expect(await page.evaluate(() => window.tableColumnsFixture.editor.getHTML())).toBe(before);
+});

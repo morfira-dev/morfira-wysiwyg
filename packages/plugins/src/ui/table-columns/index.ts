@@ -87,6 +87,7 @@ export const createTableColumnForm = (host: HTMLElement, editor: Editor, options
     form.setAttribute('aria-label', options.label ?? text('label'));
     caption.textContent = text('width');
     width.setAttribute('aria-label', caption.textContent);
+    width.title = text('keyboardHint');
     apply.textContent = text('apply');
     reset.textContent = text('reset');
     fieldset.disabled = !current || composing || editor.isReadOnly() || !owns();
@@ -175,6 +176,22 @@ export const createTableColumnForm = (host: HTMLElement, editor: Editor, options
     listen(apply, 'click', () => submit(width.value));
     listen(reset, 'click', () => submit(false));
     listen(width, 'keydown', ((event: KeyboardEvent) => {
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.ctrlKey || event.metaKey || event.altKey
+          || disposed || restoring || composing || fieldComposing || editor.isReadOnly() || !current || !eligible(current)) return;
+        if (!/^[1-9]\d{1,3}px$/.test(width.value)) return;
+        const pixels = Number(width.value.slice(0, -2));
+        if (pixels < 20 || pixels > 1000) return;
+        const step = event.shiftKey ? 50 : 10;
+        const next = Math.max(20, Math.min(1000, pixels + (event.key === 'ArrowUp' ? step : -step)));
+        event.preventDefault();
+        if (next !== pixels) {
+          width.value = `${next}px`;
+          dirty = true;
+          render();
+        }
+        return;
+      }
       if (event.key !== 'Enter' || event.defaultPrevented || event.isComposing || event.keyCode === 229
         || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
