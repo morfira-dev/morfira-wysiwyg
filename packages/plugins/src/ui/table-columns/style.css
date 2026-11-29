@@ -1,0 +1,9 @@
+.mw-table-column-form { color: var(--mw-text,#263043); font: 14px var(--mw-font,system-ui,sans-serif); }
+.mw-table-column-form fieldset { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--mw-border,#d8dfea); border-radius: var(--mw-ui-radius,8px); }
+.mw-table-column-form label { display: grid; gap: 4px; min-width: 0; }
+.mw-table-column-form input { box-sizing: border-box; min-width: 0; width: 130px; max-width: 100%; padding: 8px; background: var(--mw-surface,#fff); color: inherit; border: 1px solid var(--mw-border,#d8dfea); border-radius: 6px; font: inherit; }
+.mw-table-column-form button { padding: 8px; background: var(--mw-surface,#fff); color: inherit; border: 1px solid var(--mw-border,#d8dfea); border-radius: 6px; font: inherit; cursor: pointer; }
+.mw-table-column-form :disabled { opacity: .5; cursor: default; }
+.mw-table-column-form :focus-visible { outline: 2px solid var(--mw-focus,#2563eb); outline-offset: 2px; }
+.mw-table-column-form .mw-table-column-summary { margin: 0; align-self: center; }
+@media (pointer: coarse) { .mw-table-column-form input,.mw-table-column-form button { min-height: 44px; } }

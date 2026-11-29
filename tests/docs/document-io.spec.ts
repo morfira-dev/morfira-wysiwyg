@@ -1,0 +1,54 @@
+import { expect, test } from '@playwright/test';
+
+for (const english of [false, true]) test(`local document dialog checks, imports, restores history and exports while read-only (${english ? 'EN' : 'RU'})`, async ({ page }) => {
+  const t = (ru: string, en: string) => english ? en : ru;
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(english ? '/document-io' : '/ru/document-io');
+  const demo = page.locator('.document-io-example');
+  const editor = demo.locator('.mw-content');
+  const original = t('Мой исходный черновик.', 'My original draft.');
+  await expect(editor).toHaveText(original);
+  const open = demo.getByRole('button', { name: t('Импорт и экспорт документа', 'Import and export document'), exact: true });
+  await open.click();
+  const dialog = demo.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  const format = dialog.getByRole('combobox', { name: t('Формат документа', 'Document format'), exact: true });
+  const source = dialog.getByRole('textbox', { name: t('Исходник документа', 'Document source'), exact: true });
+  const preview = dialog.getByRole('textbox', { name: t('Буквальный нормализованный предпросмотр', 'Literal normalized preview'), exact: true });
+  const apply = dialog.getByRole('button', { name: t('Применить документ', 'Apply document'), exact: true });
+  const check = dialog.getByRole('button', { name: t('Проверить документ', 'Check document'), exact: true });
+  const confirm = dialog.getByRole('checkbox', { name: t('Заменить весь документ', 'Replace the entire document'), exact: true });
+  await format.selectOption('html');
+  await source.fill('<h2>Imported article</h2><p>Local draft.</p>');
+  await expect(apply).toBeDisabled();
+  await check.click();
+  await expect(preview).toHaveValue('<h2>Imported article</h2><p>Local draft.</p>');
+  await expect(editor).toHaveText(original);
+  await expect(dialog.locator('h2').filter({ hasText: 'Imported article' })).toHaveCount(0);
+  await expect(apply).toBeDisabled();
+  await confirm.check();
+  await apply.click();
+  await expect(dialog).not.toBeVisible();
+  await expect(editor.locator('h2')).toHaveText('Imported article');
+  await demo.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(editor).toHaveText(original);
+  await demo.getByRole('button', { name: 'Redo', exact: true }).click();
+  await expect(editor.locator('h2')).toHaveText('Imported article');
+  await demo.getByRole('checkbox', { name: t('Только чтение', 'Read only'), exact: true }).check();
+  await expect(editor).toHaveAttribute('contenteditable', 'false');
+  await open.click();
+  await expect(dialog).toBeVisible();
+  await expect(source).toBeDisabled();
+  await expect(apply).toBeDisabled();
+  for (const [value, extension] of [['html', 'html'], ['json', 'json'], ['markdown', 'md']] as const) {
+    await format.selectOption(value);
+    const download = page.waitForEvent('download');
+    await dialog.getByRole('button', { name: t('Скачать документ', 'Download document'), exact: true }).click();
+    expect((await download).suggestedFilename()).toBe(`morfira-document.${extension}`);
+    await expect(editor.locator('h2')).toHaveText('Imported article');
+  }
+  await dialog.getByRole('button', { name: t('Отмена', 'Cancel'), exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  expect(errors).toEqual([]);
+});

@@ -1,6 +1,7 @@
 import { createDocumentSchema } from '@morfira-dev/wysiwyg-core';
 import type { DocumentNode, EditorDocument } from '@morfira-dev/wysiwyg-core';
 import type { ContentViewController, ContentViewOptions } from './types.js';
+import { createHeadingNavigation } from './navigation.js';
 
 export type { ContentViewController, ContentViewOptions } from './types.js';
 
@@ -20,10 +21,11 @@ export const createContentView = (host: HTMLElement, options: ContentViewOptions
     || host.namespaceURI !== 'http://www.w3.org/1999/xhtml' || host.childNodes.length
     || host.closest('[contenteditable]')) throw new TypeError('Content view needs an empty connected external HTML host.');
   if (!options || typeof options !== 'object' || Array.isArray(options)
-    || Object.keys(options).some((key) => !['value', 'schema', 'images', 'links', 'label', 'imagePlaceholder'].includes(key)))
+    || Object.keys(options).some((key) => !['value', 'schema', 'images', 'links', 'attachments', 'internalLinks', 'label', 'imagePlaceholder'].includes(key)))
     throw new TypeError('Expected content view options.');
-  const { images = 'omit', links = 'text' } = options;
-  if (!['omit', 'load'].includes(images) || !['text', 'navigate'].includes(links))
+  const { images = 'omit', links = 'text', attachments = 'text', internalLinks } = options;
+  if (!['omit', 'load'].includes(images) || !['text', 'navigate'].includes(links)
+    || !['text', 'navigate'].includes(attachments) || internalLinks !== undefined && internalLinks !== 'navigate')
     throw new TypeError('Invalid content view resource policy.');
   const originalParent = host.parentNode;
   const label = checkedLabel(options.label, '');
@@ -42,6 +44,7 @@ export const createContentView = (host: HTMLElement, options: ContentViewOptions
     if (disposed) throw new Error('Content view has been destroyed.');
     if (!owned()) throw new Error('Content view host ownership was lost.');
   };
+  const navigation = createHeadingNavigation(element, internalLinks === 'navigate', () => !disposed && owned());
   const resolvedURL = (source: string | undefined, protocols: readonly string[]): string | undefined => {
     if (source === undefined) return;
     try {
@@ -50,7 +53,8 @@ export const createContentView = (host: HTMLElement, options: ContentViewOptions
     }
     catch { return undefined; }
   };
-  const render = (input: EditorDocument): DocumentFragment => {
+  const render = (input: EditorDocument) => {
+    const internalSources = new Map<HTMLAnchorElement, string>();
     const node = (input: DocumentNode): Node => {
       if (input.type === 'text') return owner.createTextNode(input.text);
       const imageSource = input.tag === 'img' && images === 'load'
@@ -61,10 +65,17 @@ export const createContentView = (host: HTMLElement, options: ContentViewOptions
         omitted.textContent = input.attributes.alt || placeholder;
         return omitted;
       }
-      const output = owner.createElement(input.tag);
+      const attachment = input.tag === 'span' && input.attributes['data-mw-node'] === 'mw:attachment'
+        && input.children.every((child) => child.type === 'text');
+      const attachmentURL = attachment && attachments === 'navigate'
+        ? resolvedURL(input.attributes['data-url'], ['http:', 'https:']) : undefined;
+      const output = owner.createElement(attachmentURL ? 'a' : input.tag);
       for (const [key, attribute] of Object.entries(input.attributes)) {
         if (resourceAttributes.has(key)) {
           if (input.tag === 'img' && key === 'src' && imageSource !== undefined) output.setAttribute(key, imageSource);
+          else if (input.tag === 'a' && key === 'href' && internalLinks === 'navigate' && attribute.startsWith('#')) {
+            internalSources.set(output as HTMLAnchorElement, attribute);
+          }
           else if (input.tag === 'a' && key === 'href' && links === 'navigate') {
             const destination = resolvedURL(attribute, ['http:', 'https:', 'mailto:', 'tel:']);
             if (destination !== undefined) output.setAttribute('href', destination);
@@ -73,7 +84,8 @@ export const createContentView = (host: HTMLElement, options: ContentViewOptions
         }
         output.setAttribute(key, attribute);
       }
-      if (input.tag === 'a' && output.hasAttribute('href')) {
+      if (attachmentURL) output.setAttribute('href', attachmentURL);
+      if (output.tagName === 'A' && output.hasAttribute('href')) {
         output.setAttribute('target', '_blank');
         output.setAttribute('rel', 'noopener noreferrer');
       }
@@ -82,27 +94,32 @@ export const createContentView = (host: HTMLElement, options: ContentViewOptions
     };
     const fragment = owner.createDocumentFragment();
     for (const child of input.children) fragment.append(node(child));
-    return fragment;
+    return { fragment, projection: navigation.prepare(fragment, internalSources) };
   };
   const replace = (next: EditorDocument): void => {
     assertCurrent();
-    const fragment = render(next);
+    const rendered = render(next);
     assertCurrent();
-    element.replaceChildren(fragment);
+    element.replaceChildren(rendered.fragment);
+    navigation.commit(rendered.projection);
     value = next;
   };
   // Complete codec validation precedes creation of resource-bearing presentation.
-  element.append(render(value));
+  const initial = render(value);
+  element.append(initial.fragment);
   host.append(element);
+  navigation.commit(initial.projection);
   return {
     element,
     setHTML: (html) => { assertCurrent(); replace(schema.parseHTML(html)); },
     setJSON: (input) => { assertCurrent(); replace(schema.validateDocument(input)); },
     getHTML: () => { assertCurrent(); return schema.documentHTML(value); },
     getJSON: () => { assertCurrent(); return schema.validateDocument(value); },
+    navigateToHeading: (id) => { assertCurrent(); return navigation.navigate(id); },
     destroy: () => {
       if (disposed) return;
       disposed = true;
+      navigation.destroy();
       value = { version: 1, children: [] };
       element.replaceChildren();
       element.remove();

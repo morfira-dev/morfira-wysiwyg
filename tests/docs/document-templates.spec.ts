@@ -1,0 +1,30 @@
+import { expect, test } from '@playwright/test';
+
+for (const english of [false, true]) test(`template controls insert, confirm replacement, undo and publish (${english ? 'EN' : 'RU'})`, async ({ page }) => {
+  const t = (ru: string, en: string) => english ? en : ru;
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(english ? '/document-templates' : '/ru/document-templates');
+  const demo = page.locator('.document-templates-example');
+  const source = demo.locator('.mw-content');
+  const initial = await source.textContent();
+  await demo.getByRole('combobox', { name: t('Фрагмент', 'Fragment'), exact: true }).selectOption('callout');
+  await demo.getByRole('button', { name: t('Вставить выбранный фрагмент', 'Insert selected fragment'), exact: true }).click();
+  await expect(source.locator('blockquote')).toContainText(t('Важно:', 'Important:'));
+  await demo.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(source).toHaveText(initial!);
+  await demo.getByRole('button', { name: t('Открыть выбор шаблона', 'Open template picker'), exact: true }).click();
+  const dialog = demo.getByRole('dialog');
+  await dialog.getByRole('combobox', { name: t('Шаблон', 'Template'), exact: true }).selectOption('article');
+  const replace = dialog.getByRole('button', { name: t('Заменить документ', 'Replace document'), exact: true });
+  await expect(replace).toBeDisabled();
+  await dialog.getByRole('checkbox').check();
+  await replace.click();
+  await expect(dialog).not.toBeVisible();
+  await expect(source.locator('h2')).toHaveText(t('Заголовок статьи', 'Article heading'));
+  await demo.getByRole('button', { name: t('Показать читателю', 'Show to reader'), exact: true }).click();
+  await expect(demo.locator('.mw-content-view h2')).toHaveText(t('Заголовок статьи', 'Article heading'));
+  await demo.getByRole('checkbox', { name: t('Только чтение', 'Read only'), exact: true }).check();
+  await expect(demo.getByRole('button', { name: t('Открыть выбор шаблона', 'Open template picker'), exact: true })).toBeDisabled();
+  expect(errors).toEqual([]);
+});

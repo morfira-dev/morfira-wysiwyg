@@ -1,0 +1,36 @@
+import { expect, test } from '@playwright/test';
+
+for (const english of [false, true]) test(`attachment dialog inserts literal metadata and reader navigation remains explicit (${english ? 'EN' : 'RU'})`, async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const t = (ru: string, en: string) => english ? en : ru;
+  await page.goto(english ? '/attachments' : '/ru/attachments');
+  const demo = page.locator('.attachments-example');
+  await demo.getByRole('button', { name: t('Вложить файл…', 'Attach a file…'), exact: true }).click();
+  const dialog = demo.locator('.mw-attachment-form');
+  await expect(dialog).toBeVisible();
+  const url = dialog.getByLabel(t('Адрес файла', 'File URL'), { exact: true });
+  await url.fill('javascript:alert(1)');
+  await dialog.getByLabel(t('Имя файла', 'File name'), { exact: true }).fill('<Report>.pdf');
+  await dialog.getByRole('button', { name: t('Вставить вложение', 'Insert attachment'), exact: true }).click();
+  await expect(dialog).toBeVisible();
+  await expect(demo.locator('.mw-content [data-mw-node="mw:attachment"]')).toHaveCount(0);
+  await url.fill('/files/report.pdf');
+  await dialog.getByLabel(t('Размер в байтах', 'Size in bytes'), { exact: true }).fill('42');
+  await url.press('Control+Enter');
+  await expect(demo.locator('.mw-content [data-mw-node="mw:attachment"]')).toHaveCount(0);
+  await url.press('Enter');
+  await expect(dialog).toBeHidden();
+  await expect(demo.locator('.mw-content [data-mw-node="mw:attachment"]')).toHaveText('<Report>.pdf');
+  await demo.getByRole('button', { name: t('Показать JSON вложений', 'Show attachment JSON'), exact: true }).click();
+  await expect(demo.locator('.attachment-demo-json')).toContainText('data-size');
+  const reader = demo.locator('.mw-content-view');
+  await expect(reader).toContainText('<Report>.pdf');
+  await expect(reader.locator('a')).toHaveCount(0);
+  await demo.getByLabel(t('Разрешить ссылки для читателя', 'Enable attachment links for the reader'), { exact: true }).check();
+  await expect(reader.locator('a')).toHaveAttribute('href', /\/files\/report\.pdf$/);
+  await expect(reader.locator('a')).toHaveAttribute('rel', 'noopener noreferrer');
+  await demo.getByLabel(t('Только чтение', 'Read only'), { exact: true }).check();
+  await expect(demo.getByRole('button', { name: t('Вложить файл…', 'Attach a file…'), exact: true })).toBeDisabled();
+  expect(errors).toEqual([]);
+});

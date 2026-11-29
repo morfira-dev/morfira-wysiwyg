@@ -1,0 +1,6 @@
+Morfira WYSIWYG attachment demo
+
+This is a synthetic public text fixture for the local documentation example.
+The simulated upload never reads or sends the file selected in the editor.
+The attachment name and metadata in that example refer to the selected file;
+this separate fixture does not contain its contents.

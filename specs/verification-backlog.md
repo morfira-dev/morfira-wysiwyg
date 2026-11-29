@@ -1,5 +1,210 @@
 # Verification record
 
+## Logical column preferred widths — 2026-11-29
+
+Implemented `table-columns.md` with three delegated owners and reciprocal review.
+The optional `/plugins/table-columns` adds selection-based all-row span closure,
+uniform/mixed/unset state, 20–1000px per-logical-column setting and reset. One
+merged origin receives the summed width (maximum 4000px); actual cells/content,
+unrelated styles and columns remain owned/preserved. One transaction supplies
+history and stale focus/selection refusal. The independent `/ui/table-columns`
+form preserves an actual native target through field focus, reports the closed
+interval and localizes Apply/Reset. No core/schema/runtime dependency/preset change.
+
+This complements the existing tables.columnWidth/pointer resize rather than
+replacing it. A present simple direct COLGROUP with exactly one unspanned COL per
+logical column is also updated/reset in the selected interval, without creation,
+rebuild or node replacement. Unselected COLs and table.width remain unchanged;
+unsupported layouts refuse. These are preferred CSS widths, not fixed geometry
+or an independent structural column model; merge/split retain their prior policy.
+
+Review closed same-cell focus retargeting by checking actual native boundaries
+before restoring an old range. Firefox testing exposed a local field composition
+bug: disabling its enclosing fieldset interrupted input before compositionend.
+Only action buttons now block during local composition; editor composition still
+blocks the form. The regression asserts editable input plus disabled actions and
+subsequent recovery. Security input grammar remains bounded integer pixels/false,
+with complete-plan aggregate rejection before any write, not arbitrary CSS.
+
+Actual scoped checks:
+
+- Final `pnpm run build` passed, including package declarations and all unchanged
+  JS/CSS size guards. Root `tsc --noEmit` and docs `vue-tsc --noEmit` passed.
+- `check:project` and `check:tree-shaking` passed; the final narrow composition
+  adjustment changes no imports/dependency boundaries. Core/preset closures do
+  not include the new plugin/UI.
+- `consumers:authoring` passed against final actual tarballs: twenty public
+  subpaths, strict types, browser bundling without workspace aliases, SSR imports
+  without DOM and optional CSS packaging/resolution.
+- Headless four cases pass in all three engines (12 executions), staged after
+  correcting fixture intent (native A versus explicit B correctly refused) and
+  making IME recovery use a changed API value rather than a no-op setter.
+  Content/identity/span/history/no-op/rollback assertions remain intact.
+- Final UI run: 9/9 passed in Chromium, Firefox and WebKit after composition fix.
+  Combined current focused coverage: 21 engine executions; not a full suite.
+  Initial failed runs and isolated diagnostic probes are not passing evidence.
+- Final `docs:build:site` passed; RU/EN column controls/history/read-only and home
+  lazy mounting/disposal passed 4/4. Generated link/fragment audit: 141 pages,
+  zero errors. `git diff --check` passed.
+- No full editor/adapter/docs suites, complete installed-consumer matrices,
+  remote CI observation, commit/push, release or deployment. Physical-device/AT
+  verification remains unavailable under the standing owner policy.
+
+Measured selected closures, bytes, shared chunks counted once; framework runtimes,
+source maps, declarations and CSS excluded from JS:
+
+| Closure | Minified JS | gzip JS | Brotli JS |
+| --- | ---: | ---: | ---: |
+| Table columns plugin | 10073 | 4112 | 3554 |
+| Plugin + independent form | 18144 | 6966 | 6084 |
+| Core | 116095 | 35946 | 31581 |
+| Standard ready | 246770 | 76340 | 65065 |
+| Extended ready | 303522 | 92943 | 78421 |
+
+Form CSS separately: 1082 minified / 435 gzip / 345 Brotli bytes. Selected profile
+byte-level changes can reflect shared-chunk naming/compression; no functionality
+was removed and no budgets were raised. Full variants remain in size-report.json.
+
+## Local HTML/JSON/Markdown interchange — 2026-11-29
+
+Implemented `document-io.md` with three delegated owners (plugin/fixtures, UI,
+RU/EN documentation) and independent reciprocal review. `/plugins/document-io`
+provides inert preview, observational export and guarded one-Undo import;
+`/ui/document-io` adds explicit local text-file reading, checked literal preview,
+replacement confirmation and downloads. Core/default presets, document version,
+runtime dependencies and budgets are unchanged. Existing uncommitted feature work
+was preserved; no Git commit/push, publication, deployment or CI observation.
+
+Review fixes before browser execution: preserve direct Markdown rejection rather
+than stripping semantic metadata through default-schema projection; bind generated
+strings as well as input; ignore old reads after manual/session/editor/host changes;
+register download URL ownership before app click callbacks; revalidate selection
+after modal close; close API-replaced sessions even while applying. Effective
+empty-document no-ops are checked before typing reset; private refusal rollback
+preserves post-focus formatting/selection when a transaction refuses. UI warnings
+are RU/EN, and coarse-pointer/narrow-width styles are scoped.
+
+Actual checks:
+
+- Final `pnpm run build` passed (declarations, adapters' unchanged build stages,
+  selected-profile raw/gzip/Brotli/CSS measurements and all existing size guards).
+- Root `tsc --noEmit`, docs `vue-tsc --noEmit`, `check:project`, and
+  `check:tree-shaking` passed.
+- `consumers:authoring`: eighteen public subpaths validated from actual tarballs,
+  strict published types, browser bundle without workspace sources, SSR import
+  without DOM, and optional CSS resolution/content all passed.
+- Scoped `document-io` + `document-io-ui` browser run passed 24/27; remaining
+  failures were the same overspecified focus-call counter in all engines. The
+  application callback itself invokes a formatting transaction/focus. Removed
+  that implementation-count expectation, retaining all refusal/content/formatting/
+  selection/IME/disposal assertions. Focused retry passed 3/3. Current nine distinct
+  cases pass in Chromium, Firefox and WebKit: 27 engine executions total, staged.
+- `docs:build:site` passed. Two new RU/EN import/download cases and two homepage
+  lazy mount/disposal cases passed 4/4; all three actual downloads are exercised
+  in each locale's read-only scenario. Internal generated-site link/fragment audit:
+  139 HTML pages, zero errors.
+- `git diff --check` passed. No full editor/adapter/docs suites or installed-consumer
+  matrices were run. Physical-device/assistive-technology verification remains
+  unavailable under the user's standing policy.
+
+Selected closures in bytes, shared chunks once; framework runtimes/declarations/
+source maps/CSS excluded from JS:
+
+| Closure | Minified JS | gzip JS | Brotli JS |
+| --- | ---: | ---: | ---: |
+| Document IO plugin, including existing Markdown codec | 41819 | 14776 | 13243 |
+| UI entry alone (application installs plugin separately) | 10521 | 4428 | 3764 |
+| Plugin + UI | 51855 | 18517 | 16338 |
+| Core | 116095 | 35946 | 31581 |
+| Standard ready | 246774 | 76302 | 65144 |
+| Extended ready | 303526 | 93142 | 78415 |
+
+Independent UI CSS: 1404 minified / 557 gzip / 453 Brotli bytes. Standard ready CSS
+remains 16581 / 4707 / 3904. Standard/extended raw JS is unchanged; split-chunk graph
+names can change compressed byte counts without adding the new plugin to presets.
+Source and generated strings share the 5000000 UTF-16 cap; local file cap is 5 MiB
+before reading. File.text has no abort API here: stale results are ignored, not a
+claim that underlying browser I/O is interrupted. Markdown rejects unsupported
+semantic/structural documents and documents supported formatting loss; JSON/HTML
+preserve the configured schema. Binary/remote conversion, persistence, backend
+access control and validation are application-owned/outside this feature.
+
+## Optional attachments, heading anchors and JSON templates — 2026-11-29
+
+Implemented three independent optional features under `attachments.md`,
+`document-anchors.md`, `document-templates.md` and the `content-view.md` addendum.
+Core, document schema version, default presets and runtime dependencies are unchanged.
+Public plugin/UI/CSS exports, package declarations, selective-import guards, lazy
+homepage examples and dedicated RU/EN pages are included.
+
+Attachments use SDK atoms and application-owned transport with progress, scoped
+cancellation, correctable failure/retry and literal metadata. A native dialog is
+modal for drafts and temporarily nonmodal during transport so WebKit can restore
+and validate the captured editor range. Host loss, API changes, composition and
+read-only revoke pending authority. Reviews found and fixed abort reentrancy and
+retired-insertion failure state; late callbacks cannot overwrite a newer request.
+The demo never reads/sends selected bytes and explicitly opens a separate synthetic
+text fixture rather than pretending to download the selected file.
+
+Heading IDs persist as bounded `data-heading-id`, not imported DOM IDs. Reader
+navigation is separately opt-in, decodes logical fragments once, rejects ambiguous
+or protected targets, owns generated DOM identities, preserves canonical JSON and
+does not mutate the page hash. Interactive docs use VitePress raw islands so its
+capture router does not preempt local navigation. Reader attachment navigation
+requires a separate explicit policy and only projects resolved HTTP(S) links.
+
+Templates snapshot bounded JSON, validate every catalogue entry against the editor
+schema before registration, and insert through one guarded transaction or replace
+with one Undo step and typing reset. Native previews remain literal/inert.
+Reviews closed a second-focus retargeting path, sticky newer-selection intent and
+foreign editable-host ownership. Combined regression covers all three plugins,
+Undo/Redo, canonical reader data and separate resource/navigation policies.
+
+Actual scoped validation:
+
+- `pnpm run build` passed after fixes, including declarations and all size guards.
+- Root `tsc --noEmit`, docs `vue-tsc`, `check:project`, and `check:tree-shaking` passed.
+- `consumers:authoring` passed against actual tarballs: sixteen public subpaths,
+  published types, browser bundling, SSR import without DOM and optional CSS.
+- First runtime run: 53/60 passed; failures identified modal inertness, sticky
+  selection intent, WebKit focus-test setup and an incorrect logical-fragment
+  expectation. These were corrected without weakening history/security assertions.
+- Final affected runtime run: 57/57 passed across Chromium, Firefox and WebKit
+  (`attachments`, `document-templates`, `authoring-integration`, existing `content-view`).
+  The unchanged `document-anchors` and `content-view-navigation` cases had already
+  passed 24/24 across those engines. Combined current focused coverage: 81 engine
+  executions; this is not a complete editor/adapter run.
+- `docs:build:site` passed; final focused RU/EN attachment/anchor/template,
+  homepage and content-view examples passed 10/10. Initial docs run 8/10 caught
+  VitePress interception, resolved by the interactive-island integration above.
+- Generated-site internal page/fragment audit: 137 HTML pages, zero errors.
+- `git diff --check` passed. No complete suites, installed-consumer matrices,
+  CI observation, Git commit/push, publication or deployment were requested/run.
+  Physical-device/assistive-technology evidence remains unavailable as instructed.
+
+Measured selected JS closures (bytes; framework runtimes, declarations, source maps
+and CSS excluded; shared chunks counted once per selected closure):
+
+| Closure | Minified | gzip | Brotli |
+| --- | ---: | ---: | ---: |
+| Core | 116095 | 35946 | 31581 |
+| Attachments | 40528 | 13524 | 12153 |
+| Attachments + form | 49402 | 16698 | 14876 |
+| Heading anchors | 5966 | 2652 | 2324 |
+| Templates | 4857 | 2023 | 1800 |
+| Templates + picker | 11282 | 4547 | 3907 |
+| Content view | 26292 | 9345 | 8358 |
+| Standard ready | 246774 | 76400 | 65110 |
+| Extended ready | 303526 | 93156 | 78396 |
+
+CSS is separate: attachments 183/161/138 raw/gzip/Brotli bytes; attachment form
+984/425/333; template picker 1255/528/426; shared forms 3126/948/792; content view
+2184/712/597. Standard-ready CSS remains 16581/4707/3904. New plugins are absent
+from preset/core dependency closures. Same-length existing preset JS can show small
+compression differences when the split-chunk graph/names change; this is not new
+preset functionality. Existing gzip budgets remain unchanged, including the 90000
+standard and 110000 extended guards. See `size-report.json` for individual variants.
+
 ## Everyday tables, application extensions and integration readiness — 2026-11-25
 
 Implemented bounded local blocks 4–6 under `table-workflows.md`,

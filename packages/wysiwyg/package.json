@@ -283,7 +283,48 @@
       "types": "./dist/content-view.d.ts",
       "import": "./dist/content-view.js"
     },
-    "./content-view.css": "./dist/content-view.css"
+    "./content-view.css": "./dist/content-view.css",
+    "./plugins/attachments": {
+      "types": "./dist/plugins/attachments.d.ts",
+      "import": "./dist/plugins/attachments.js"
+    },
+    "./plugins/document-anchors": {
+      "types": "./dist/plugins/document-anchors.d.ts",
+      "import": "./dist/plugins/document-anchors.js"
+    },
+    "./plugins/templates": {
+      "types": "./dist/plugins/templates.d.ts",
+      "import": "./dist/plugins/templates.js"
+    },
+    "./ui/attachments": {
+      "types": "./dist/ui/attachments.d.ts",
+      "import": "./dist/ui/attachments.js"
+    },
+    "./ui/attachments.css": "./dist/ui/attachments.css",
+    "./ui/templates": {
+      "types": "./dist/ui/templates.d.ts",
+      "import": "./dist/ui/templates.js"
+    },
+    "./ui/templates.css": "./dist/ui/templates.css",
+    "./plugins/attachments.css": "./dist/plugins/attachments.css",
+    "./plugins/document-io": {
+      "types": "./dist/plugins/document-io.d.ts",
+      "import": "./dist/plugins/document-io.js"
+    },
+    "./ui/document-io": {
+      "types": "./dist/ui/document-io.d.ts",
+      "import": "./dist/ui/document-io.js"
+    },
+    "./ui/document-io.css": "./dist/ui/document-io.css",
+    "./plugins/table-columns": {
+      "types": "./dist/plugins/table-columns.d.ts",
+      "import": "./dist/plugins/table-columns.js"
+    },
+    "./ui/table-columns": {
+      "types": "./dist/ui/table-columns.d.ts",
+      "import": "./dist/ui/table-columns.js"
+    },
+    "./ui/table-columns.css": "./dist/ui/table-columns.css"
   },
   "dependencies": {
     "@morfira-dev/wysiwyg-core": "^1.15.0",

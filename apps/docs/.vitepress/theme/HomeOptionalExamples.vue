@@ -15,6 +15,21 @@ const IntegrationFeedbackExample = defineAsyncComponent(() => import('./Integrat
 const toggleTableWorkflows = (event: Event) => { tableWorkflowsOpen.value = (event.currentTarget as HTMLDetailsElement).open; };
 const toggleApplicationExtensions = (event: Event) => { applicationExtensionsOpen.value = (event.currentTarget as HTMLDetailsElement).open; };
 const toggleIntegrationFeedback = (event: Event) => { integrationFeedbackOpen.value = (event.currentTarget as HTMLDetailsElement).open; };
+const tableColumnsOpen = ref(false);
+const TableColumnsExample = defineAsyncComponent(() => import('./TableColumnsExample.vue'));
+const toggleTableColumns = (event: Event) => { tableColumnsOpen.value = (event.currentTarget as HTMLDetailsElement).open; };
+const documentIOOpen = ref(false);
+const DocumentIOExample = defineAsyncComponent(() => import('./DocumentIOExample.vue'));
+const toggleDocumentIO = (event: Event) => { documentIOOpen.value = (event.currentTarget as HTMLDetailsElement).open; };
+const attachmentsOpen = ref(false);
+const documentAnchorsOpen = ref(false);
+const documentTemplatesOpen = ref(false);
+const AttachmentsExample = defineAsyncComponent(() => import('./AttachmentsExample.vue'));
+const DocumentAnchorsExample = defineAsyncComponent(() => import('./DocumentAnchorsExample.vue'));
+const DocumentTemplatesExample = defineAsyncComponent(() => import('./DocumentTemplatesExample.vue'));
+const toggleAttachments = (event: Event) => { attachmentsOpen.value = (event.currentTarget as HTMLDetailsElement).open; };
+const toggleDocumentAnchors = (event: Event) => { documentAnchorsOpen.value = (event.currentTarget as HTMLDetailsElement).open; };
+const toggleDocumentTemplates = (event: Event) => { documentTemplatesOpen.value = (event.currentTarget as HTMLDetailsElement).open; };
 const sourceOpen = ref(false);
 const inlineViewsOpen = ref(false);
 const mappingOpen = ref(false);
@@ -55,6 +70,11 @@ const toggleQuote = (event: Event) => { quoteOpen.value = (event.currentTarget a
     <details @toggle="toggleTableWorkflows"><summary>{{ ru ? 'Таблицы для повседневной работы' : 'Everyday table workflows' }}</summary><TableWorkflowsExample v-if="tableWorkflowsOpen" /></details>
     <details @toggle="toggleApplicationExtensions"><summary>{{ ru ? 'Сущности, блоки и переменные приложения' : 'Application entities, callouts and variables' }}</summary><ApplicationExtensionsExample v-if="applicationExtensionsOpen" /></details>
     <details @toggle="toggleIntegrationFeedback"><summary>{{ ru ? 'Попробовать внедрение и подготовить отзыв' : 'Try an integration and prepare feedback' }}</summary><IntegrationFeedbackExample v-if="integrationFeedbackOpen" /></details>
+    <details @toggle="toggleTableColumns"><summary>{{ ru ? 'Ширина столбцов таблицы' : 'Table column widths' }}</summary><TableColumnsExample v-if="tableColumnsOpen" /></details>
+    <details @toggle="toggleDocumentIO"><summary>{{ ru ? 'Импорт и экспорт документов' : 'Document import and export' }}</summary><DocumentIOExample v-if="documentIOOpen" /></details>
+    <details @toggle="toggleAttachments"><summary>{{ ru ? 'Файлы: вставка и загрузка' : 'Files: insertion and upload' }}</summary><AttachmentsExample v-if="attachmentsOpen" /></details>
+    <details @toggle="toggleDocumentAnchors"><summary>{{ ru ? 'Якоря и переходы внутри документа' : 'Anchors and links inside a document' }}</summary><DocumentAnchorsExample v-if="documentAnchorsOpen" /></details>
+    <details @toggle="toggleDocumentTemplates"><summary>{{ ru ? 'Готовые шаблоны и фрагменты' : 'Ready templates and fragments' }}</summary><DocumentTemplatesExample v-if="documentTemplatesOpen" /></details>
     <details @toggle="toggleSource"><summary>{{ ru ? 'Безопасный HTML-исходник' : 'Safe HTML source editing' }}</summary><SourceEditingExample v-if="sourceOpen" /></details>
     <details @toggle="toggleInlineViews"><summary>{{ ru ? 'Узлы внутри области редактирования' : 'Node views inside the editor' }}</summary><InlineNodeViewsExample v-if="inlineViewsOpen" /></details>
     <details @toggle="toggleMapping"><summary>{{ ru ? 'Позиции через структурные изменения' : 'Positions through structural edits' }}</summary><StructuralMappingExample v-if="mappingOpen" /></details>

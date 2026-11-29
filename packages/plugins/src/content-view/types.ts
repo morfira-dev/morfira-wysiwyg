@@ -5,6 +5,8 @@ export interface ContentViewOptions {
   readonly schema?: readonly SchemaContribution[];
   readonly images?: 'omit' | 'load';
   readonly links?: 'text' | 'navigate';
+  readonly attachments?: 'text' | 'navigate';
+  readonly internalLinks?: 'navigate';
   readonly label?: string;
   readonly imagePlaceholder?: string;
 }
@@ -15,5 +17,6 @@ export interface ContentViewController {
   readonly setJSON: (value: EditorDocument) => void;
   readonly getHTML: () => string;
   readonly getJSON: () => EditorDocument;
+  readonly navigateToHeading: (id: string) => boolean;
   readonly destroy: () => void;
 }

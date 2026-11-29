@@ -11,8 +11,8 @@
   },
   "plugins.js": {
     "raw": 24071,
-    "gzip": 8865,
-    "brotli": 7865
+    "gzip": 8874,
+    "brotli": 7852
   },
   "plugins.css": {
     "raw": 2055,
@@ -25,14 +25,14 @@
     "brotli": 17494
   },
   "all-plugins.js": {
-    "raw": 227327,
-    "gzip": 89886,
-    "brotli": 79798
+    "raw": 276128,
+    "gzip": 110263,
+    "brotli": 97850
   },
   "ui-forms.js": {
     "raw": 62058,
-    "gzip": 24527,
-    "brotli": 21594
+    "gzip": 24521,
+    "brotli": 21592
   },
   "checklists.css": {
     "raw": 741,
@@ -134,10 +134,55 @@
     "gzip": 1779,
     "brotli": 1503
   },
+  "table-columns.js": {
+    "raw": 32751,
+    "gzip": 12590,
+    "brotli": 11131
+  },
+  "ui/table-columns.js": {
+    "raw": 40710,
+    "gzip": 16392,
+    "brotli": 14413
+  },
+  "document-io.js": {
+    "raw": 22431,
+    "gzip": 9057,
+    "brotli": 8099
+  },
+  "ui/document-io.js": {
+    "raw": 31981,
+    "gzip": 12987,
+    "brotli": 11430
+  },
+  "attachments.js": {
+    "raw": 20915,
+    "gzip": 7901,
+    "brotli": 7057
+  },
+  "document-anchors.js": {
+    "raw": 5889,
+    "gzip": 2598,
+    "brotli": 2283
+  },
+  "templates.js": {
+    "raw": 4871,
+    "gzip": 2094,
+    "brotli": 1871
+  },
+  "ui/attachments.js": {
+    "raw": 29329,
+    "gzip": 11411,
+    "brotli": 10075
+  },
+  "ui/templates.js": {
+    "raw": 10517,
+    "gzip": 4566,
+    "brotli": 3951
+  },
   "content-view.js": {
-    "raw": 2987,
-    "gzip": 1421,
-    "brotli": 1210
+    "raw": 6583,
+    "gzip": 2810,
+    "brotli": 2455
   },
   "media.js": {
     "raw": 17565,
@@ -157,7 +202,7 @@
   "ui/formula.js": {
     "raw": 40839,
     "gzip": 16676,
-    "brotli": 14665
+    "brotli": 14653
   },
   "sdk.js": {
     "raw": 29432,
@@ -171,53 +216,53 @@
   },
   "presets/standard.js": {
     "raw": 68977,
-    "gzip": 26901,
-    "brotli": 23940
+    "gzip": 26911,
+    "brotli": 23947
   },
   "presets/extended.js": {
     "raw": 118485,
-    "gzip": 43553,
-    "brotli": 38948
+    "gzip": 43564,
+    "brotli": 38949
   },
   "ui/editor.js": {
     "raw": 21120,
-    "gzip": 8652,
-    "brotli": 7436
+    "gzip": 8650,
+    "brotli": 7449
   },
   "ui/standard.js": {
     "raw": 119317,
-    "gzip": 46381,
-    "brotli": 40668
+    "gzip": 46385,
+    "brotli": 40659
   },
   "ui/extended.js": {
     "raw": 176104,
-    "gzip": 65801,
-    "brotli": 58113
+    "gzip": 65805,
+    "brotli": 58099
   },
   "ui/contextual.js": {
     "raw": 29997,
-    "gzip": 12857,
-    "brotli": 11094
+    "gzip": 12854,
+    "brotli": 11095
   },
   "ui/contextual-link.js": {
     "raw": 29104,
-    "gzip": 11878,
-    "brotli": 10420
+    "gzip": 11879,
+    "brotli": 10425
   },
   "ui/contextual-image.js": {
     "raw": 40828,
-    "gzip": 15768,
-    "brotli": 13951
+    "gzip": 15763,
+    "brotli": 13935
   },
   "ui/image-resize.js": {
     "raw": 29590,
     "gzip": 11418,
-    "brotli": 10164
+    "brotli": 10182
   },
   "ui/contextual-table.js": {
     "raw": 36332,
-    "gzip": 14499,
-    "brotli": 12839
+    "gzip": 14507,
+    "brotli": 12828
   },
   "ui/table-picker.js": {
     "raw": 3936,
@@ -227,7 +272,7 @@
   "ui/special-characters.js": {
     "raw": 16272,
     "gzip": 6445,
-    "brotli": 5508
+    "brotli": 5517
   },
   "ui/fullscreen.js": {
     "raw": 8703,
@@ -265,14 +310,14 @@
     "brotli": 1448
   },
   "ui/table-properties.js": {
-    "raw": 48498,
-    "gzip": 18450,
-    "brotli": 16240
+    "raw": 48831,
+    "gzip": 18917,
+    "brotli": 16596
   },
   "table-properties.js": {
-    "raw": 33861,
-    "gzip": 12580,
-    "brotli": 11170
+    "raw": 34178,
+    "gzip": 13040,
+    "brotli": 11518
   },
   "images.js": {
     "raw": 12960,
@@ -300,9 +345,9 @@
     "brotli": 2804
   },
   "codecs/markdown.js": {
-    "raw": 18941,
-    "gzip": 7353,
-    "brotli": 6615
+    "raw": 19073,
+    "gzip": 7493,
+    "brotli": 6734
   },
   "autolink.js": {
     "raw": 7481,
@@ -356,8 +401,8 @@
   },
   "ui/images.js": {
     "raw": 33669,
-    "gzip": 13195,
-    "brotli": 11710
+    "gzip": 13189,
+    "brotli": 11708
   },
   "ui/search.js": {
     "raw": 16992,
@@ -396,13 +441,13 @@
   },
   "markdown-codec-standalone.js": {
     "raw": 38439,
-    "gzip": 13487,
-    "brotli": 12069
+    "gzip": 13488,
+    "brotli": 12074
   },
   "special-characters-standalone.js": {
     "raw": 16633,
-    "gzip": 6206,
-    "brotli": 5322
+    "gzip": 6207,
+    "brotli": 5303
   },
   "fullscreen-standalone.js": {
     "raw": 9208,
@@ -434,10 +479,55 @@
     "gzip": 4116,
     "brotli": 3673
   },
+  "table-columns-standalone.js": {
+    "raw": 10073,
+    "gzip": 4112,
+    "brotli": 3554
+  },
+  "table-columns-ui-standalone.js": {
+    "raw": 13389,
+    "gzip": 5445,
+    "brotli": 4741
+  },
+  "document-io-standalone.js": {
+    "raw": 41819,
+    "gzip": 14776,
+    "brotli": 13243
+  },
+  "document-io-ui-standalone.js": {
+    "raw": 10521,
+    "gzip": 4428,
+    "brotli": 3764
+  },
+  "attachments-standalone.js": {
+    "raw": 40528,
+    "gzip": 13524,
+    "brotli": 12153
+  },
+  "document-anchors-standalone.js": {
+    "raw": 5966,
+    "gzip": 2652,
+    "brotli": 2324
+  },
+  "templates-standalone.js": {
+    "raw": 4857,
+    "gzip": 2023,
+    "brotli": 1800
+  },
+  "attachments-ui-standalone.js": {
+    "raw": 10063,
+    "gzip": 4286,
+    "brotli": 3672
+  },
+  "templates-ui-standalone.js": {
+    "raw": 6605,
+    "gzip": 2964,
+    "brotli": 2507
+  },
   "content-view-standalone.js": {
-    "raw": 22678,
-    "gzip": 8059,
-    "brotli": 7219
+    "raw": 26292,
+    "gzip": 9345,
+    "brotli": 8358
   },
   "source-ui-standalone.js": {
     "raw": 8727,
@@ -499,6 +589,26 @@
     "gzip": 4514,
     "brotli": 3877
   },
+  "table-columns-with-ui.js": {
+    "raw": 18144,
+    "gzip": 6966,
+    "brotli": 6084
+  },
+  "document-io-with-ui.js": {
+    "raw": 51855,
+    "gzip": 18517,
+    "brotli": 16338
+  },
+  "attachments-with-ui.js": {
+    "raw": 49402,
+    "gzip": 16698,
+    "brotli": 14876
+  },
+  "templates-with-ui.js": {
+    "raw": 11282,
+    "gzip": 4547,
+    "brotli": 3907
+  },
   "media-with-ui.js": {
     "raw": 48034,
     "gzip": 16249,
@@ -523,6 +633,26 @@
     "raw": 17791,
     "gzip": 6624,
     "brotli": 5802
+  },
+  "table-columns-ui.css": {
+    "raw": 1082,
+    "gzip": 435,
+    "brotli": 345
+  },
+  "document-io-ui.css": {
+    "raw": 1404,
+    "gzip": 557,
+    "brotli": 453
+  },
+  "attachments-ui.css": {
+    "raw": 984,
+    "gzip": 425,
+    "brotli": 333
+  },
+  "templates-ui.css": {
+    "raw": 1255,
+    "gzip": 528,
+    "brotli": 426
   },
   "text-layout-ui.css": {
     "raw": 701,
@@ -556,8 +686,8 @@
   },
   "profile-minimal-ready.js": {
     "raw": 133655,
-    "gzip": 41619,
-    "brotli": 36219
+    "gzip": 41621,
+    "brotli": 36304
   },
   "profile-minimal-ready.css": {
     "raw": 11400,
@@ -565,9 +695,9 @@
     "brotli": 2490
   },
   "profile-standard-headless.js": {
-    "raw": 176129,
-    "gzip": 54227,
-    "brotli": 46777
+    "raw": 176125,
+    "gzip": 54185,
+    "brotli": 46741
   },
   "profile-standard-headless.css": {
     "raw": 5452,
@@ -575,9 +705,9 @@
     "brotli": 1609
   },
   "profile-standard-ready.js": {
-    "raw": 246774,
-    "gzip": 76549,
-    "brotli": 65095
+    "raw": 246770,
+    "gzip": 76340,
+    "brotli": 65065
   },
   "profile-standard-ready.css": {
     "raw": 16581,
@@ -585,9 +715,9 @@
     "brotli": 3904
   },
   "profile-standard-table-properties-ready.js": {
-    "raw": 270241,
-    "gzip": 83862,
-    "brotli": 70723
+    "raw": 270245,
+    "gzip": 83604,
+    "brotli": 70762
   },
   "profile-standard-table-properties-ready.css": {
     "raw": 16581,
@@ -595,9 +725,9 @@
     "brotli": 3904
   },
   "profile-standard-source-ready.js": {
-    "raw": 254443,
-    "gzip": 79058,
-    "brotli": 67030
+    "raw": 254439,
+    "gzip": 78831,
+    "brotli": 67056
   },
   "profile-standard-source-ready.css": {
     "raw": 17656,
@@ -605,9 +735,9 @@
     "brotli": 4322
   },
   "profile-standard-authoring-tools-ready.js": {
-    "raw": 281718,
-    "gzip": 87149,
-    "brotli": 73179
+    "raw": 281714,
+    "gzip": 86921,
+    "brotli": 73142
   },
   "profile-standard-authoring-tools-ready.css": {
     "raw": 19913,
@@ -615,9 +745,9 @@
     "brotli": 5152
   },
   "profile-standard-search-highlights-ready.js": {
-    "raw": 251760,
-    "gzip": 78231,
-    "brotli": 66463
+    "raw": 251756,
+    "gzip": 77983,
+    "brotli": 66536
   },
   "profile-standard-search-highlights-ready.css": {
     "raw": 16992,
@@ -625,9 +755,9 @@
     "brotli": 4030
   },
   "profile-standard-special-characters-ready.js": {
-    "raw": 261219,
-    "gzip": 81054,
-    "brotli": 68586
+    "raw": 261215,
+    "gzip": 80845,
+    "brotli": 68500
   },
   "profile-standard-special-characters-ready.css": {
     "raw": 18812,
@@ -635,9 +765,9 @@
     "brotli": 4499
   },
   "profile-standard-fullscreen-ready.js": {
-    "raw": 254134,
-    "gzip": 78835,
-    "brotli": 67034
+    "raw": 254130,
+    "gzip": 78628,
+    "brotli": 67031
   },
   "profile-standard-fullscreen-ready.css": {
     "raw": 17504,
@@ -645,9 +775,9 @@
     "brotli": 4221
   },
   "profile-standard-preview-ready.js": {
-    "raw": 251881,
-    "gzip": 78179,
-    "brotli": 66513
+    "raw": 251877,
+    "gzip": 77962,
+    "brotli": 66335
   },
   "profile-standard-preview-ready.css": {
     "raw": 18296,
@@ -655,9 +785,9 @@
     "brotli": 4424
   },
   "profile-standard-save-state-ready.js": {
-    "raw": 252974,
-    "gzip": 78582,
-    "brotli": 66746
+    "raw": 252970,
+    "gzip": 78373,
+    "brotli": 66720
   },
   "profile-standard-save-state-ready.css": {
     "raw": 17201,
@@ -665,9 +795,9 @@
     "brotli": 4172
   },
   "profile-standard-authoring-ready.js": {
-    "raw": 258080,
-    "gzip": 80011,
-    "brotli": 67887
+    "raw": 258076,
+    "gzip": 79811,
+    "brotli": 67953
   },
   "profile-standard-authoring-ready.css": {
     "raw": 18916,
@@ -675,9 +805,9 @@
     "brotli": 4692
   },
   "profile-standard-print-ready.js": {
-    "raw": 252682,
-    "gzip": 78648,
-    "brotli": 66798
+    "raw": 252678,
+    "gzip": 78442,
+    "brotli": 66776
   },
   "profile-standard-print-ready.css": {
     "raw": 18626,
@@ -685,9 +815,9 @@
     "brotli": 4509
   },
   "profile-standard-outline-ready.js": {
-    "raw": 251803,
-    "gzip": 78373,
-    "brotli": 66527
+    "raw": 251799,
+    "gzip": 78168,
+    "brotli": 66468
   },
   "profile-standard-outline-ready.css": {
     "raw": 17778,
@@ -695,9 +825,9 @@
     "brotli": 4275
   },
   "profile-standard-reading-ready.js": {
-    "raw": 257702,
-    "gzip": 80156,
-    "brotli": 68070
+    "raw": 257698,
+    "gzip": 79938,
+    "brotli": 67924
   },
   "profile-standard-reading-ready.css": {
     "raw": 19823,
@@ -705,9 +835,9 @@
     "brotli": 4880
   },
   "profile-standard-text-drop-ready.js": {
-    "raw": 257161,
-    "gzip": 80195,
-    "brotli": 67694
+    "raw": 257157,
+    "gzip": 79968,
+    "brotli": 67746
   },
   "profile-standard-text-drop-ready.css": {
     "raw": 16581,
@@ -715,9 +845,9 @@
     "brotli": 3904
   },
   "profile-standard-table-picker-ready.js": {
-    "raw": 249954,
-    "gzip": 77596,
-    "brotli": 65875
+    "raw": 249950,
+    "gzip": 77355,
+    "brotli": 65879
   },
   "profile-standard-table-picker-ready.css": {
     "raw": 17360,
@@ -725,9 +855,9 @@
     "brotli": 4231
   },
   "profile-standard-image-input-ready.js": {
-    "raw": 251275,
-    "gzip": 78060,
-    "brotli": 66137
+    "raw": 251271,
+    "gzip": 77839,
+    "brotli": 66119
   },
   "profile-standard-image-input-ready.css": {
     "raw": 16581,
@@ -735,9 +865,9 @@
     "brotli": 3904
   },
   "profile-standard-table-picker-image-input-ready.js": {
-    "raw": 254354,
-    "gzip": 79066,
-    "brotli": 66848
+    "raw": 254350,
+    "gzip": 78826,
+    "brotli": 66855
   },
   "profile-standard-table-picker-image-input-ready.css": {
     "raw": 17360,
@@ -745,9 +875,9 @@
     "brotli": 4231
   },
   "profile-standard-fonts-ready.js": {
-    "raw": 249640,
-    "gzip": 77594,
-    "brotli": 65854
+    "raw": 249636,
+    "gzip": 77406,
+    "brotli": 65916
   },
   "profile-standard-fonts-ready.css": {
     "raw": 16581,
@@ -755,9 +885,9 @@
     "brotli": 3904
   },
   "profile-standard-list-properties-ready.js": {
-    "raw": 249982,
-    "gzip": 77640,
-    "brotli": 65723
+    "raw": 249978,
+    "gzip": 77441,
+    "brotli": 65847
   },
   "profile-standard-list-properties-ready.css": {
     "raw": 16581,
@@ -765,9 +895,9 @@
     "brotli": 3904
   },
   "profile-standard-fonts-list-properties-ready.js": {
-    "raw": 252848,
-    "gzip": 78588,
-    "brotli": 66541
+    "raw": 252844,
+    "gzip": 78400,
+    "brotli": 66563
   },
   "profile-standard-fonts-list-properties-ready.css": {
     "raw": 16581,
@@ -775,9 +905,9 @@
     "brotli": 3904
   },
   "profile-standard-text-direction-ready.js": {
-    "raw": 248779,
-    "gzip": 77385,
-    "brotli": 65541
+    "raw": 248775,
+    "gzip": 77170,
+    "brotli": 65590
   },
   "profile-standard-text-direction-ready.css": {
     "raw": 16581,
@@ -785,9 +915,9 @@
     "brotli": 3904
   },
   "profile-standard-fonts-list-properties-text-direction-ready.js": {
-    "raw": 254853,
-    "gzip": 79148,
-    "brotli": 67044
+    "raw": 254849,
+    "gzip": 78947,
+    "brotli": 66956
   },
   "profile-standard-fonts-list-properties-text-direction-ready.css": {
     "raw": 16581,
@@ -795,9 +925,9 @@
     "brotli": 3904
   },
   "profile-standard-contextual-ready.js": {
-    "raw": 254844,
-    "gzip": 79111,
-    "brotli": 67114
+    "raw": 254840,
+    "gzip": 78894,
+    "brotli": 67186
   },
   "profile-standard-contextual-ready.css": {
     "raw": 17051,
@@ -805,9 +935,9 @@
     "brotli": 4126
   },
   "profile-standard-contextual-link-ready.js": {
-    "raw": 261472,
-    "gzip": 81101,
-    "brotli": 68628
+    "raw": 261468,
+    "gzip": 80888,
+    "brotli": 68633
   },
   "profile-standard-contextual-link-ready.css": {
     "raw": 18509,
@@ -815,9 +945,9 @@
     "brotli": 4480
   },
   "profile-standard-contextual-image-ready.js": {
-    "raw": 259460,
-    "gzip": 80277,
-    "brotli": 68004
+    "raw": 259456,
+    "gzip": 80052,
+    "brotli": 68008
   },
   "profile-standard-contextual-image-ready.css": {
     "raw": 18378,
@@ -825,9 +955,9 @@
     "brotli": 4480
   },
   "profile-standard-image-resize-ready.js": {
-    "raw": 261426,
-    "gzip": 81225,
-    "brotli": 68828
+    "raw": 261422,
+    "gzip": 80997,
+    "brotli": 68845
   },
   "profile-standard-image-resize-ready.css": {
     "raw": 18544,
@@ -836,8 +966,8 @@
   },
   "profile-standard-contextual-table-ready.js": {
     "raw": 258078,
-    "gzip": 80221,
-    "brotli": 68124
+    "gzip": 79957,
+    "brotli": 68036
   },
   "profile-standard-contextual-table-ready.css": {
     "raw": 18045,
@@ -845,9 +975,9 @@
     "brotli": 4416
   },
   "profile-standard-fonts-list-properties-text-direction-contextual-ready.js": {
-    "raw": 262923,
-    "gzip": 81657,
-    "brotli": 68998
+    "raw": 262919,
+    "gzip": 81439,
+    "brotli": 69057
   },
   "profile-standard-fonts-list-properties-text-direction-contextual-ready.css": {
     "raw": 17051,
@@ -855,9 +985,9 @@
     "brotli": 4126
   },
   "profile-extended-headless.js": {
-    "raw": 224554,
-    "gzip": 68143,
-    "brotli": 58204
+    "raw": 224550,
+    "gzip": 68306,
+    "brotli": 58206
   },
   "profile-extended-headless.css": {
     "raw": 5452,
@@ -865,9 +995,9 @@
     "brotli": 1609
   },
   "profile-extended-ready.js": {
-    "raw": 303526,
-    "gzip": 92752,
-    "brotli": 78390
+    "raw": 303522,
+    "gzip": 92943,
+    "brotli": 78421
   },
   "profile-extended-ready.css": {
     "raw": 18046,
@@ -875,9 +1005,9 @@
     "brotli": 4355
   },
   "profile-extended-table-properties-ready.js": {
-    "raw": 326967,
-    "gzip": 100124,
-    "brotli": 83966
+    "raw": 326971,
+    "gzip": 100387,
+    "brotli": 84034
   },
   "profile-extended-table-properties-ready.css": {
     "raw": 18046,
@@ -888,5 +1018,10 @@
     "raw": 48782,
     "gzip": 16271,
     "brotli": 14593
+  },
+  "attachments.css": {
+    "raw": 183,
+    "gzip": 161,
+    "brotli": 138
   }
 }

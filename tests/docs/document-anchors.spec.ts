@@ -1,0 +1,34 @@
+import { expect, test } from '@playwright/test';
+
+for (const english of [false, true]) test(`heading anchor controls assign stable IDs and publish local navigation (${english ? 'EN' : 'RU'})`, async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const t = (ru: string, en: string) => english ? en : ru;
+  await page.goto(english ? '/document-anchors' : '/ru/document-anchors');
+  const demo = page.locator('.document-anchors-example');
+  const source = demo.locator('.mw-content');
+  await expect(source.locator('h2')).toHaveAttribute('data-heading-id', 'overview');
+  await demo.getByLabel(t('Логический ID', 'Logical ID'), { exact: true }).fill('new-overview');
+  await demo.getByRole('button', { name: t('Назначить ID', 'Assign ID'), exact: true }).click();
+  await expect(source.locator('h2')).toHaveAttribute('data-heading-id', 'new-overview');
+  await demo.getByRole('button', { name: t('Выбрать заголовок', 'Inspect heading'), exact: true }).click();
+  await demo.getByRole('button', { name: t('Показать ссылку', 'Show fragment'), exact: true }).click();
+  await expect(demo.getByLabel(t('Логическая ссылка', 'Logical fragment'), { exact: true })).toHaveValue('#new-overview');
+  await demo.getByLabel(t('Текст новой ссылки', 'New link label'), { exact: true }).fill('<b>Read heading</b>');
+  await demo.getByRole('button', { name: t('Курсор в конец документа', 'Place link caret'), exact: true }).click();
+  await demo.getByRole('button', { name: t('Вставить внутреннюю ссылку', 'Insert internal link'), exact: true }).click();
+  await expect(source.locator('a')).toHaveText('<b>Read heading</b>');
+  await expect(source.locator('a')).toHaveAttribute('href', '#new-overview');
+  await expect(source.locator('a b')).toHaveCount(0);
+  await demo.getByRole('button', { name: t('Показать сохранённый JSON', 'Display saved JSON'), exact: true }).click();
+  const reader = demo.locator('.mw-content-view');
+  await expect(reader.locator('a')).toHaveText('<b>Read heading</b>');
+  const url = page.url();
+  await reader.locator('a').click();
+  expect(page.url()).toBe(url);
+  await expect(reader.locator('h2')).toBeFocused();
+  await demo.getByRole('checkbox', { name: t('Только чтение', 'Read only'), exact: true }).check();
+  await expect(source).toHaveAttribute('contenteditable', 'false');
+  await expect(demo.getByRole('button', { name: t('Назначить ID', 'Assign ID'), exact: true })).toBeDisabled();
+  expect(errors).toEqual([]);
+});

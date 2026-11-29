@@ -6,8 +6,8 @@ for (const english of [false, true]) test(`homepage mounts optional authoring ed
   await page.goto(english ? '/' : '/ru/');
   const examples = page.locator('.home-optional-examples');
   for (const label of english
-    ? ['Everyday table workflows', 'Application entities, callouts and variables', 'Safe HTML source editing', 'Node views inside the editor', 'Positions through structural edits', 'Application extension recipes', 'Navigation around images and objects', 'Paragraph layout and format painter', 'Code blocks and highlighting']
-    : ['Таблицы для повседневной работы', 'Сущности, блоки и переменные приложения', 'Безопасный HTML-исходник', 'Узлы внутри области редактирования', 'Позиции через структурные изменения', 'Готовые рецепты расширений', 'Навигация вокруг изображений и объектов', 'Интервалы и перенос форматирования', 'Блоки кода и подсветка']) {
+    ? ['Table column widths', 'Document import and export', 'Everyday table workflows', 'Application entities, callouts and variables', 'Files: insertion and upload', 'Anchors and links inside a document', 'Ready templates and fragments', 'Safe HTML source editing', 'Node views inside the editor', 'Positions through structural edits', 'Application extension recipes', 'Navigation around images and objects', 'Paragraph layout and format painter', 'Code blocks and highlighting']
+    : ['Ширина столбцов таблицы', 'Импорт и экспорт документов', 'Таблицы для повседневной работы', 'Сущности, блоки и переменные приложения', 'Файлы: вставка и загрузка', 'Якоря и переходы внутри документа', 'Готовые шаблоны и фрагменты', 'Безопасный HTML-исходник', 'Узлы внутри области редактирования', 'Позиции через структурные изменения', 'Готовые рецепты расширений', 'Навигация вокруг изображений и объектов', 'Интервалы и перенос форматирования', 'Блоки кода и подсветка']) {
     const summary = examples.locator('summary').filter({ hasText: label });
     const panel = summary.locator('..');
     await expect(panel.locator('.mw-content')).toHaveCount(0);

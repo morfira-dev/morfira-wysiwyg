@@ -69,7 +69,7 @@ for (const name of ['core', 'plugins', 'vue', 'react', 'svelte', 'angular', 'web
     report['ui-search-highlights.css'] = { raw: searchCSS.length, gzip: gzipSync(searchCSS).length, brotli: brotliCompressSync(searchCSS).length };
     if (searchCSS.length > 1500) { console.error('search highlights: exceeds 1500 raw CSS byte budget'); failed = true; }
     const editorCSS = await readFile(`${path}/ui/editor.css`); report['ui-editor.css'] = { raw: editorCSS.length, gzip: gzipSync(editorCSS).length, brotli: brotliCompressSync(editorCSS).length };
-    for (const entry of ['content-view', 'media', 'formula', 'ui/media', 'ui/formula', 'sdk', 'presets/minimal', 'presets/standard', 'presets/extended', 'ui/editor', 'ui/standard', 'ui/extended', 'ui/contextual', 'ui/contextual-link', 'ui/contextual-image', 'ui/image-resize', 'ui/contextual-table', 'ui/table-picker', 'ui/special-characters', 'ui/fullscreen', 'ui/preview', 'ui/save-state', 'ui/print', 'ui/outline', 'text-drop', 'save-state', 'ui/table-properties', 'table-properties', 'images', 'image-input', 'search', 'statistics', 'markdown', 'codecs/markdown', 'autolink', 'fonts', 'list-properties', 'text-direction', 'horizontal-rule', 'checklists', 'mentions', 'slash', 'suggestions', 'ui/links', 'ui/images', 'ui/search', 'ui/search-highlights']) {
+    for (const entry of ['table-columns', 'ui/table-columns', 'document-io', 'ui/document-io', 'attachments', 'document-anchors', 'templates', 'ui/attachments', 'ui/templates', 'content-view', 'media', 'formula', 'ui/media', 'ui/formula', 'sdk', 'presets/minimal', 'presets/standard', 'presets/extended', 'ui/editor', 'ui/standard', 'ui/extended', 'ui/contextual', 'ui/contextual-link', 'ui/contextual-image', 'ui/image-resize', 'ui/contextual-table', 'ui/table-picker', 'ui/special-characters', 'ui/fullscreen', 'ui/preview', 'ui/save-state', 'ui/print', 'ui/outline', 'text-drop', 'save-state', 'ui/table-properties', 'table-properties', 'images', 'image-input', 'search', 'statistics', 'markdown', 'codecs/markdown', 'autolink', 'fonts', 'list-properties', 'text-direction', 'horizontal-rule', 'checklists', 'mentions', 'slash', 'suggestions', 'ui/links', 'ui/images', 'ui/search', 'ui/search-highlights']) {
       const buffers = await Promise.all(entries[entry].map((file) => readFile(`${path}/${file}`)));
       report[`${entry}.js`] = buffers.reduce((size, buffer) => ({ raw: size.raw + buffer.length, gzip: size.gzip + gzipSync(buffer).length, brotli: size.brotli + brotliCompressSync(buffer).length }), { raw: 0, gzip: 0, brotli: 0 });
       if (report[`${entry}.js`].gzip > 150_000) { console.error(`${entry}: exceeds 150000 byte gzip JS budget`); failed = true; }
@@ -147,7 +147,7 @@ for (const [entry, symbol, label, budget] of [['ui/preview', 'createPreviewUI', 
   if (report[`${label}-standalone.js`].gzip > budget) { console.error(`${label}: exceeds ${budget} gzip JS byte budget`); failed = true; }
 }
 // Optional plugins/UI include their selected SDK and validation dependency closure.
-for (const [entry, label] of [['content-view', 'content-view'], ['ui/source', 'source-ui'], ['plugins/media', 'media'], ['plugins/formula', 'formula'], ['ui/media', 'media-ui'], ['ui/formula', 'formula-ui'], ['plugins/block-navigation', 'block-navigation'], ['plugins/text-layout', 'text-layout'], ['plugins/format-painter', 'format-painter'], ['plugins/code-blocks', 'code-blocks'], ['ui/text-layout', 'text-layout-ui'], ['ui/format-painter', 'format-painter-ui'], ['ui/code-blocks', 'code-blocks-ui']] as const) {
+for (const [entry, label] of [['plugins/table-columns', 'table-columns'], ['ui/table-columns', 'table-columns-ui'], ['plugins/document-io', 'document-io'], ['ui/document-io', 'document-io-ui'], ['plugins/attachments', 'attachments'], ['plugins/document-anchors', 'document-anchors'], ['plugins/templates', 'templates'], ['ui/attachments', 'attachments-ui'], ['ui/templates', 'templates-ui'], ['content-view', 'content-view'], ['ui/source', 'source-ui'], ['plugins/media', 'media'], ['plugins/formula', 'formula'], ['ui/media', 'media-ui'], ['ui/formula', 'formula-ui'], ['plugins/block-navigation', 'block-navigation'], ['plugins/text-layout', 'text-layout'], ['plugins/format-painter', 'format-painter'], ['plugins/code-blocks', 'code-blocks'], ['ui/text-layout', 'text-layout-ui'], ['ui/format-painter', 'format-painter-ui'], ['ui/code-blocks', 'code-blocks-ui']] as const) {
   const result = await build({
     stdin: { contents: `import * as feature from '@morfira-dev/wysiwyg/${entry}'; globalThis.__morfiraOptional = feature;`, resolveDir: process.cwd(), loader: 'ts' },
     bundle: true, minify: true, charset: 'utf8', write: false, format: 'esm', platform: 'browser',
@@ -158,7 +158,7 @@ for (const [entry, label] of [['content-view', 'content-view'], ['ui/source', 's
   if (report[`${label}-standalone.js`].gzip > 150000) { console.error(`${label}: exceeds 150000 gzip JS byte budget`); failed = true; }
 }
 // Ready optional slices retain plugin and UI exports together; shared code counts once.
-for (const [feature, ui] of [['media', 'media'], ['formula', 'formula'], ['text-layout', 'text-layout'], ['format-painter', 'format-painter'], ['code-blocks', 'code-blocks']] as const) {
+for (const [feature, ui] of [['table-columns', 'table-columns'], ['document-io', 'document-io'], ['attachments', 'attachments'], ['templates', 'templates'], ['media', 'media'], ['formula', 'formula'], ['text-layout', 'text-layout'], ['format-painter', 'format-painter'], ['code-blocks', 'code-blocks']] as const) {
   const result = await build({
     stdin: { contents: `import * as plugin from '@morfira-dev/wysiwyg/plugins/${feature}'; import * as ui from '@morfira-dev/wysiwyg/ui/${ui}'; globalThis.__morfiraOptionalReady = { plugin, ui };`, resolveDir: process.cwd(), loader: 'ts' },
     bundle: true, minify: true, charset: 'utf8', write: false, format: 'esm', platform: 'browser',
@@ -169,7 +169,7 @@ for (const [feature, ui] of [['media', 'media'], ['formula', 'formula'], ['text-
   if (report[`${feature}-with-ui.js`].gzip > 150000) { console.error(`${feature}: exceeds 150000 gzip JS byte budget`); failed = true; }
 }
 // Authoring UI styles remain separate from JavaScript and presets.
-for (const feature of ['text-layout', 'format-painter', 'code-blocks', 'source']) {
+for (const feature of ['table-columns', 'document-io', 'attachments', 'templates', 'text-layout', 'format-painter', 'code-blocks', 'source']) {
   const buffer = await readFile(`packages/plugins/dist/ui/${feature}.css`);
   report[`${feature}-ui.css`] = { raw: buffer.length, gzip: gzipSync(buffer).length, brotli: brotliCompressSync(buffer).length };
   if (buffer.length > 3000) { console.error(`${feature}: exceeds 3000 raw CSS byte optional-UI budget`); failed = true; }
@@ -281,6 +281,12 @@ const sdkConsumer = await build({
 const sdkBuffer = sdkConsumer.outputFiles[0].contents;
 report['sdk-standalone.js'] = { raw: sdkBuffer.length, gzip: gzipSync(sdkBuffer).length, brotli: brotliCompressSync(sdkBuffer).length };
 if (report['sdk-standalone.js'].gzip > 150000) { console.error('sdk: exceeds 150000 gzip JS byte budget'); failed = true; }
+const attachmentsCSS = await readFile('packages/plugins/dist/attachments.css');
+report['attachments.css'] = { raw: attachmentsCSS.length, gzip: gzipSync(attachmentsCSS).length, brotli: brotliCompressSync(attachmentsCSS).length };
+if (attachmentsCSS.length > 3000) throw new Error('Attachments exceed 3000 raw CSS bytes.');
+
+
 console.table(Object.fromEntries(Object.entries(report).map(([key, sizes]) => [key, Object.fromEntries(Object.entries(sizes).map(([type, bytes]) => [type, `${(bytes / 1000).toFixed(2)} kB`]))])));
+
 await writeFile('size-report.json', JSON.stringify(report, null, 2) + '\n');
 if (failed) process.exitCode = 1;

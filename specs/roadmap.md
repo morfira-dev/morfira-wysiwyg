@@ -1,5 +1,47 @@
 # Product roadmap
 
+## Implemented logical column widths — 2026-11-29
+
+Implemented bounded everyday-table block follows `table-columns.md`: all-row
+span-closed column preferred widths with separate plugin/UI, merged-cell history,
+RU/EN examples and focused validation. Keep core/schema/presets/dependencies and
+budgets unchanged; pointer resizing and a new table layout model are outside scope.
+Focused headless/UI evidence: 21 three-engine executions passed in staged runs,
+plus four RU/EN docs/home cases, build/types/tree-shaking and twenty-subpath
+archive smoke. Plugin plus form: 6966 gzip JS bytes, CSS separate. See the
+verification record; no full suites or Git/publication actions performed.
+
+## Implemented local document interchange — 2026-11-29
+
+Implemented bounded everyday-authoring block follows `document-io.md`: independently
+imported HTML/JSON/Markdown preview, one-step undoable document import, bounded
+local text-file selection and explicit exports/downloads. Reuse the current schema
+and Markdown codec, with inert preview, canonical JSON/HTML metadata, explicit
+Markdown losses and per-session asynchronous ownership. Keep transport, binary
+Office/PDF conversion, storage and permissions application-owned. No core/preset
+inclusion or dependency. Focused evidence: 27 three-engine executions, four RU/EN
+UI/home scenarios, build/types/tree-shaking and eighteen-subpath archive smoke
+passed; plugin plus UI measures 18517 gzip JS bytes with CSS separate. See the
+verification record for staged runs. No full suite, commit, push or publication.
+
+
+## Implemented attachments, heading links and reusable templates — 2026-11-29
+
+Implemented bounded user-selected feature block: optional file attachments with
+application-owned upload, progress/cancel/retry and metadata editing; stable
+heading anchors/internal links shared by editor and saved reader; bounded JSON
+catalogue templates for fragments and explicit undoable whole-document replacement.
+Contracts: attachments.md, document-anchors.md, document-templates.md and the
+content-view.md presentation addendum. No core/default-preset dependency or new
+runtime library, file processor, untrusted HTML renderer or template language.
+
+Provide public selective exports, bilingual ready examples and lazy home demos.
+Validate security/lifecycle/history and new package boundaries with focused checks
+and independent size accounting. Current focused evidence: 81 runtime engine
+executions and 10 RU/EN docs examples passed, plus build/types/archive/tree-shaking
+checks; see verification-backlog.md for staged runs and measured closures. No full
+suites, commit, push or release were performed for this block.
+
 ## Implemented everyday tables, application extensions and integration readiness — 2026-11-25
 
 Implemented bounded local product blocks 4–6 under `table-workflows.md`,

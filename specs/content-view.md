@@ -58,6 +58,42 @@ without mounting an editing runtime. Real-world app CSS remains application-owne
 
 ## Acceptance
 
+### Optional attachment and internal-link presentation — 2026-11-29
+
+Add `attachments?: 'text' | 'navigate'` (default text) for registered
+`mw:attachment` inline spans. Canonical filename/URL/size/MIME remain validated
+schema-v1 data through the explicit attachment schema. Navigation projects only a
+resolved HTTP(S) destination into an ordinary user-activated link with
+noopener/noreferrer. Unsupported imported destinations remain inert text. No file
+fetch, preview, forced download or backend authorization is implied; server headers
+and application policy own actual delivery. Generic `links` does not enable these
+attachment projections implicitly.
+
+Add opt-in `internalLinks?: 'navigate'`, independent from external link policy.
+Without it existing `links` behavior stays compatible. With it, fragments decode
+exactly once to bounded opaque heading IDs (`data-heading-id`), using the same
+1–64 UTF-16/no-whitespace/no-control/encodable policy as document-anchors.md.
+Only unique ordinary heading targets in this view qualify. Duplicate/unknown IDs
+leave links inert rather than falling back to another view or an external URL.
+The opted-in internal navigation profile is bounded to 500 headings.
+Generate collision-checked DOM IDs solely for owned projection/focus; never copy
+untrusted IDs or names directly into DOM identity. Link hrefs use the current
+document's HTTP(S) URL plus the canonical fragment, frozen against later base-URI
+changes. Primary activation navigates within this view without changing location
+hash; modified/auxiliary activation does not perform unrelated navigation.
+
+Expose `navigateToHeading(id): boolean` for explicit application-router deep-link
+handling after load. It never reads the global hash automatically. Missing,
+duplicate, hidden, stale or disconnected targets refuse. Source HTML/JSON retains
+logical fragments/metadata only; view replacement/destroy releases old maps and
+listeners, and detached old links cannot target new content. No arbitrary callback
+renderer, persisted DOM ID/name, default preset change or schema revision.
+
+Focused tests cover two readers with equal logical IDs, duplicate/encoded/Unicode
+targets, ordinary-vs-semantic ownership, global hash/base preservation, current
+heading focus, stale/destroyed views and inert attachment defaults versus explicit
+HTTP(S) links. Record raw/gzip/Brotli/CSS and keep optional behavior outside core.
+
 Representative Chromium/Firefox/WebKit cases cover JSON/HTML save-load-render,
 headings/table spans/styles/semantic IDs, independent canonical getters, inert
 image/link defaults and explicit resource opt-in, unsafe HTML and JSON rejection,

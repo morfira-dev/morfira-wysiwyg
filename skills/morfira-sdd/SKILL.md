@@ -88,3 +88,9 @@ For the additive source/SDK authoring stage read specs/source-editing.md, specs/
 Application integration follows `specs/editor-field-integration.md` and `specs/insertion-ui-consistency.md`. Standalone publication uses `specs/content-view.md`: no editor or optional UI dependency, validated canonical snapshots, explicit resource policy and owned disposal. Keep example save/upload services outside runtime packages and distinguish local demonstration from backend persistence/authorization.
 
 Everyday table workflows follow `specs/table-workflows.md`; application-owned extensions and local integration/feedback examples follow `specs/application-extensions.md` and `specs/adoption-feedback.md`. Preserve observational selection and revision-bound drafts. Report generation is explicit, bounded and local, with no automatic document capture, telemetry or external sending. Do not equate prepared local scenarios with real applications, deployments or received user feedback.
+
+Optional attachment insertion follows `specs/attachments.md`; stable heading IDs and internal links follow `specs/document-anchors.md`; document/fragment catalogues follow `specs/document-templates.md`. Preserve explicit schema registration, inert previews, revision-bound insertion and application-owned access policy. Saved-content projections follow `specs/content-view.md`.
+
+Local document interchange follows `specs/document-io.md`: bounded explicit text-file reads, inert previews, schema-validated one-step imports, observational exports and short-lived download URLs. Markdown losses remain explicit; no binary/remote conversion or automatic file access.
+
+Logical column preferred widths follow `specs/table-columns.md`: span-closed all-row intervals, bounded merged-cell sums, existing TD/TH width persistence and guarded one-step history. Keep optional UI separate; no fixed-layout or structural column model is implied.

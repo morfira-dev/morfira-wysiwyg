@@ -95,6 +95,25 @@ node, depth and parser-work bounds apply before uncontrolled construction or
 delimiter rescans. Exported Markdown is intended for the documented syntax;
 applications must still validate any separate Markdown renderer they use.
 
+## Explicit local document interchange
+
+The optional `document-io.md` profile reads a local File only after explicit
+selection, refuses files over 5 MiB before `File.text()`, and bounds decoded
+source to 5000000 UTF-16 units before HTML/JSON/Markdown parsing. Schema resource
+limits still apply. File MIME/extension is not authority: format is explicit,
+JSON is validated, HTML is inertly rebuilt and Markdown uses the existing bounded
+codec. Preview is literal text; allowed image loads belong only to an explicit
+validated import into live editing content. No remote URL or binary converter.
+
+A pending file read is observational and cannot authorize an import: draft/session,
+selection/revision, host, read-only and composition checks must still hold after
+completion and again at Apply. Downloads serialize current canonical document data
+with fixed MIME/extension and a bounded filename; object URLs are explicit-action
+resources with owned revocation/cleanup, never markup previews. JSON/HTML preserve
+only registered schema data; unsupported Markdown semantics/structures reject
+instead of inventing a lossy identity transformation. These frontend controls do
+not establish backend authorization or validate external Markdown renderers.
+
 ## Office HTML normalization
 
 Office HTML preprocessing follows [office-paste.md](office-paste.md), inside the

@@ -15,6 +15,22 @@ const owner = (path: string): string | undefined => {
   return relative.split('/')[0];
 };
 const cases = [
+  ...[
+    ['plugins/table-columns', 'tableColumns', 'table-columns', ['table-columns', 'table-properties', 'tables']],
+    ['plugins/table-columns', 'tableColumnCommands', 'table-columns', ['table-columns']],
+    ['ui/table-columns', 'createTableColumnForm', 'ui/table-columns', ['ui/table-columns', 'ui/shared', 'table-columns', 'table-properties', 'tables']],
+    ['plugins/document-io', 'documentIO', 'document-io', ['document-io', 'codecs/markdown', 'checklists']],
+    ['plugins/document-io', 'documentIOCommands', 'document-io', ['document-io']],
+    ['ui/document-io', 'createDocumentIO', 'ui/document-io', ['ui/document-io', 'document-io', 'codecs/markdown', 'checklists']],
+    ['plugins/attachments', 'attachments', 'attachments', ['attachments', 'sdk']],
+    ['plugins/attachments', 'attachmentCommands', 'attachments', ['attachments', 'sdk']],
+    ['plugins/document-anchors', 'documentAnchors', 'document-anchors', ['document-anchors']],
+    ['plugins/document-anchors', 'documentAnchorCommands', 'document-anchors', ['document-anchors']],
+    ['plugins/templates', 'templates', 'templates', ['templates']],
+    ['plugins/templates', 'templateCommands', 'templates', ['templates']],
+    ['ui/attachments', 'createAttachmentForm', 'ui/attachments', ['ui/attachments', 'ui/shared', 'attachments', 'sdk']],
+    ['ui/templates', 'createTemplatePicker', 'ui/templates', ['ui/templates', 'ui/shared', 'templates']],
+  ].map(([entry, symbol, feature, allowed]) => ({ entry: `@morfira-dev/wysiwyg/${entry}`, symbol: symbol as string, feature: feature as string, allowed: allowed as string[] })),
   { entry: '@morfira-dev/wysiwyg/content-view', symbol: 'createContentView', feature: 'content-view', allowed: ['content-view'] },
   ...[
     ['ui/source', 'createSourceEditor', 'ui/source', ['ui/source', 'ui/shared']],
